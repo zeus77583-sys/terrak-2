@@ -16,5 +16,12 @@
   "item.plasma.terrak_speed": "Potencia de Velocidad",
   "item.plasma.terrak_shockwave": "Onda de Choque",
   "item.plasma.terrak_charge": "Embestida",
-  "item.plasma.terrak_vengeance": "Venganza Adaptativa"
+  "item.plasma.terrak_vengeance": "Venganza Adaptativa",
+  "item.plasma.oscuridad_shadow": "Paso de Sombras",
+  "item.plasma.oscuridad_regen": "Regeneración Oscura",
+  "item.plasma.oscuridad_possess": "Tomar Cuerpo",
+  "item.plasma.oscuridad_poison": "Veneno Oscuro",
+  "item.plasma.oscuridad_enchant": "Encantar al Azar",
+  "item.plasma.oscuridad_arrows": "Lluvia de Flechas",
+  "item.plasma.oscuridad_summon": "Invocar Aliado"
 }

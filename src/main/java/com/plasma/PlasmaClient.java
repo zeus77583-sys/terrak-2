@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.minecraft.client.particle.CloudParticle;
+import net.minecraft.client.particle.EnchantGlyphParticle;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -20,15 +21,6 @@ public class PlasmaClient implements ClientModInitializer {
 
     public static boolean isFlat(int entityId) { return FLAT.contains(entityId); }
 
-    // contorno: UUID -> Outline.PLASMA / Outline.TERRAK
-    private static final java.util.Map<java.util.UUID, Integer> OUTLINE = new java.util.HashMap<>();
-
-    /** Color del contorno (RGB) del jugador, o -1 si no tiene. */
-    public static int outlineColor(java.util.UUID id) {
-        Integer k = OUTLINE.get(id);
-        if (k == null) return -1;
-        return k == Outline.TERRAK ? Outline.BROWN : (k == Outline.PLASMA ? Outline.RED : -1);
-    }
     private boolean jumpWasDown = false;
     private int airTicks = 0;
 
@@ -38,13 +30,10 @@ public class PlasmaClient implements ClientModInitializer {
             if (payload.flat()) FLAT.add(payload.entityId());
             else FLAT.remove(payload.entityId());
         });
-        ClientPlayNetworking.registerGlobalReceiver(OutlinePayload.ID, (payload, ctx) -> {
-            if (payload.kind() == Outline.NONE) OUTLINE.remove(payload.player());
-            else OUTLINE.put(payload.player(), payload.kind());
-        });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> { FLAT.clear(); OUTLINE.clear(); });
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> FLAT.clear());
 
         ParticleFactoryRegistry.getInstance().register(PlasmaMod.DUST, CloudParticle.CloudFactory::new);
+        ParticleFactoryRegistry.getInstance().register(Oscuridad.LETRAS, EnchantGlyphParticle.EnchantFactory::new);
         ParticleFactoryRegistry.getInstance().register(Terrak.DUST_SMALL, CloudParticle.CloudFactory::new);
         ParticleFactoryRegistry.getInstance().register(Terrak.DUST_MEDIUM, CloudParticle.CloudFactory::new);
         ParticleFactoryRegistry.getInstance().register(Terrak.BREATH, CloudParticle.CloudFactory::new);

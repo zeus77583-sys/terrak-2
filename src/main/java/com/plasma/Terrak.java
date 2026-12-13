@@ -232,6 +232,7 @@ public class Terrak {
             p.sendMessage(Text.literal("Ya no eres Terrak"), true);
         } else {
             if (PlasmaMod.isPlasma(p)) PlasmaMod.deactivatePlasma(p);
+            Oscuridad.deactivate(p);
             TerrakData d = p.getAttachedOrCreate(DATA);
             p.setAttached(DATA, d.withActive(true));
             giveKit(p);

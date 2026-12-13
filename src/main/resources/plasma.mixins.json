@@ -3,6 +3,6 @@
   "package": "com.plasma.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
-  "client": ["PlayerRendererMixin", "ItemRendererMixin", "EntityOutlineMixin"],
+  "client": ["PlayerRendererMixin", "ItemRendererMixin"],
   "injectors": { "defaultRequire": 0 }
 }

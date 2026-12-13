@@ -1,8 +1,0 @@
-{
-  "required": true,
-  "package": "com.plasma.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "mixins": [],
-  "client": ["PlayerRendererMixin", "ItemRendererMixin"],
-  "injectors": { "defaultRequire": 0 }
-}

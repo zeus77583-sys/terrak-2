@@ -85,9 +85,9 @@ public class PlasmaMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("[Plasma] v1.2.1 cargado");
+        LOGGER.info("[Plasma] v1.4.0 cargado");
         Terrak.init();
-        Outline.init();
+        Oscuridad.init();
         PLASMA_CROSSBOW = Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "plasma_crossbow"),
                 new PlasmaCrossbowItem(new Item.Settings().maxCount(1)));
         PLASMA_BOTTLE = Registry.register(Registries.ITEM, Identifier.of(MOD_ID, "plasma_bottle"),
@@ -120,6 +120,10 @@ public class PlasmaMod implements ModInitializer {
         PayloadTypeRegistry.playS2C().register(FlatPayload.ID, FlatPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(PlasmaPayload.ID, (payload, ctx) -> {
             ServerPlayerEntity p = ctx.player();
+            if (Oscuridad.isOscuridad(p)) {
+                if (payload.action() == 1) Oscuridad.dash(p, ctx.server().getTicks());
+                return;
+            }
             if (!isPlasma(p)) return;
             if (payload.action() == 0) doubleJump(p);
             else if (payload.action() == 1) dash(p, payload.forward(), payload.side(), ctx.server().getTicks());
@@ -259,6 +263,7 @@ public class PlasmaMod implements ModInitializer {
             p.sendMessage(Text.literal("Ya no eres Plasma"), true);
         } else {
             Terrak.deactivate(p);
+            Oscuridad.deactivate(p);
             p.setAttached(DATA, new PlasmaData(true, PlasmaData.MAX_LIVES));
             giveIfMissing(p, PLASMA_CROSSBOW);
             giveIfMissing(p, PLASMA_BOTTLE);
