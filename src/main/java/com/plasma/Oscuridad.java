@@ -9,7 +9,6 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
-import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityType;
@@ -26,7 +25,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.item.ItemStack;
 import net.minecraft.particle.ParticleTypes;
-import net.minecraft.particle.SimpleParticleType;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKeys;
@@ -63,8 +61,6 @@ public class Oscuridad {
             .buildAndRegister(Identifier.of(PlasmaMod.MOD_ID, "oscuridad"));
 
     public static final Map<OscuridadAbility, Item> ITEMS = new EnumMap<>(OscuridadAbility.class);
-    /** Letras de la mesa de encantamiento (usa las texturas sga_*.png). */
-    public static final SimpleParticleType LETRAS = FabricParticleTypes.simple();
 
     private static final float FIRE_MULTIPLIER = 2f; // el fuego le hace el doble de daño
     private static boolean FIRE_REAPPLY = false;
@@ -95,7 +91,6 @@ public class Oscuridad {
             ITEMS.put(a, Registry.register(Registries.ITEM, Identifier.of(PlasmaMod.MOD_ID, a.id),
                     new OscuridadItem(new Item.Settings().maxCount(1), a)));
         }
-        Registry.register(Registries.PARTICLE_TYPE, Identifier.of(PlasmaMod.MOD_ID, "letras"), LETRAS);
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT).register(e -> ITEMS.values().forEach(e::add));
 
         // /oscuridad (alterna) · /oscuridad on · /oscuridad off
@@ -254,7 +249,7 @@ public class Oscuridad {
             double oz = Math.sin(a) * r;
             double oy = (Math.random() - 0.2) * 1.6;
             // count = 0: el último trío es el desplazamiento de la letra; vuela hacia el jugador
-            w.spawnParticles(LETRAS, p.getX(), p.getY() + 1.0, p.getZ(), 0, ox, oy, oz, 1.0);
+            w.spawnParticles(ParticleTypes.ENCHANT, p.getX(), p.getY() + 1.0, p.getZ(), 0, ox, oy, oz, 1.0);
         }
         w.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BLOCK_ENCHANTMENT_TABLE_USE,
                 SoundCategory.PLAYERS, 0.8f, 0.8f);

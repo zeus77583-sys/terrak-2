@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.minecraft.client.particle.CloudParticle;
-import net.minecraft.client.particle.EnchantGlyphParticle;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
@@ -33,7 +32,6 @@ public class PlasmaClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> FLAT.clear());
 
         ParticleFactoryRegistry.getInstance().register(PlasmaMod.DUST, CloudParticle.CloudFactory::new);
-        ParticleFactoryRegistry.getInstance().register(Oscuridad.LETRAS, EnchantGlyphParticle.EnchantFactory::new);
         ParticleFactoryRegistry.getInstance().register(Terrak.DUST_SMALL, CloudParticle.CloudFactory::new);
         ParticleFactoryRegistry.getInstance().register(Terrak.DUST_MEDIUM, CloudParticle.CloudFactory::new);
         ParticleFactoryRegistry.getInstance().register(Terrak.BREATH, CloudParticle.CloudFactory::new);
